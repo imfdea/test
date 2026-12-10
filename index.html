@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Page from NP</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    color: #1b2a41;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+    padding: 28px 32px 24px;
+    max-width: 520px;
+    width: 92%;
+    text-align: center;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; }
+  .status { font-size: .9rem; color: #2e7d32; margin-bottom: 4px; }
+  svg { width: 100%; height: auto; display: block; }
+  .duck { animation: bob 2.4s ease-in-out infinite; transform-origin: 200px 230px; }
+  .bug  { animation: scuttle 6s ease-in-out infinite alternate; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-6px) rotate(1.5deg); }
+  }
+  @keyframes scuttle {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(30px, -8px); }
+    100% { transform: translate(60px, 6px); }
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: #ff8c00;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .1s;
+  }
+  button:hover  { background: #e67e00; }
+  button:active { transform: scale(.95); }
+  @media (prefers-reduced-motion: reduce) {
+    .duck, .bug { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>This is a test page from NP</h1>
+    <div class="status">Test status: PASSED (we think)</div>
+
+    <svg viewBox="0 0 400 300" role="img" aria-label="A rubber duck wearing sunglasses giving tech support advice while a bug walks by">
+      <rect width="400" height="300" rx="14" fill="#eaf6ff"/>
+
+      <!-- speech bubble -->
+      <path d="M203 88 L240 124 L230 88 Z" fill="#fff"/>
+      <polyline points="203,90 240,124 230,90" fill="none" stroke="#1b2a41" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="20" y="20" width="220" height="70" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+      <path d="M205 89 L229 89" stroke="#fff" stroke-width="4"/>
+      <text id="line1" x="130" y="50" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2a41">Have you tried turning</text>
+      <text id="line2" x="130" y="70" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2a41">it off and on again?</text>
+
+      <!-- walking bug -->
+      <g class="bug">
+        <g transform="translate(40 232)">
+          <g stroke="#3b2a1a" stroke-width="2" stroke-linecap="round">
+            <line x1="-8" y1="2" x2="-16" y2="10"/><line x1="0" y1="4" x2="0" y2="13"/><line x1="8" y1="2" x2="16" y2="10"/>
+            <line x1="-8" y1="-2" x2="-16" y2="-10"/><line x1="8" y1="-2" x2="16" y2="-10"/>
+          </g>
+          <ellipse rx="12" ry="9" fill="#d32f2f"/>
+          <circle cx="12" cy="0" r="6" fill="#3b2a1a"/>
+          <circle cx="-3" cy="-3" r="2" fill="#111"/><circle cx="3" cy="3" r="2" fill="#111"/>
+        </g>
+        <rect x="14" y="256" width="104" height="20" rx="6" fill="#fff9c4" stroke="#b59f00"/>
+        <text x="66" y="270" text-anchor="middle" font-size="11" fill="#5d4d00">It's a feature!</text>
+      </g>
+
+      <!-- water -->
+      <path d="M0 240 Q50 225 100 240 T200 240 T300 240 T400 240 V300 H0 Z" fill="#4fc3f7" opacity=".7"/>
+
+      <!-- duck -->
+      <g class="duck">
+        <path d="M122 200 Q100 175 108 160 Q130 170 140 190 Z" fill="#FFD43B"/>
+        <ellipse cx="200" cy="210" rx="80" ry="50" fill="#FFD43B"/>
+        <ellipse cx="190" cy="215" rx="35" ry="22" fill="#F5C000"/>
+        <circle cx="260" cy="140" r="40" fill="#FFD43B"/>
+        <path d="M295 145 Q330 138 325 155 Q320 168 295 160 Z" fill="#FF8C00"/>
+        <rect x="238" y="127" width="24" height="16" rx="4" fill="#111"/>
+        <rect x="266" y="127" width="24" height="16" rx="4" fill="#111"/>
+        <line x1="262" y1="132" x2="266" y2="132" stroke="#111" stroke-width="3"/>
+        <line x1="238" y1="132" x2="222" y2="128" stroke="#111" stroke-width="3"/>
+        <path d="M244 131 l8 0" stroke="#fff" stroke-width="2" opacity=".5"/>
+        <path d="M296 155 Q308 160 318 156" fill="none" stroke="#b35900" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <button id="quack" type="button">Quack!</button>
+  </main>
+
+<script>
+  const jokes = [
+    ["Have you tried turning", "it off and on again?"],
+    ["It works on my machine.", "Ship the machine."],
+    ["99 bugs in the code...", "Patch one: 127 bugs."],
+    ["Debugging: being the", "detective and culprit."],
+    ["I'd tell a UDP joke,", "but you may not get it."],
+    ["Why dark mode?", "Light attracts bugs."]
+  ];
+  let i = 0;
+  document.getElementById("quack").addEventListener("click", () => {
+    i = (i + 1) % jokes.length;
+    document.getElementById("line1").textContent = jokes[i][0];
+    document.getElementById("line2").textContent = jokes[i][1];
+  });
+</script>
+</body>
+</html>
